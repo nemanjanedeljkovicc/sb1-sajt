@@ -1,113 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="mailto:nemanja.nedeljkovic.30.22@ict.edu.rs" />
-    <meta name="keywords" content="Kontakt" />
-    <meta name="language" content="serbian">
-    <meta name="description" content="Prijavite se"/>
-    <!--ikonica-->
+
+    <meta name="author" content="Nemanja Nedeljković">
+    <meta name="keywords" content="Kontakt, SB1, podrška, prodavnica elektronike">
+    <meta name="description" content="Kontaktirajte SB1 prodavnicu">
+
+    <title>SB1 | Kontakt</title>
+
     <link rel="shortcut icon" href="assets/img/logo.png" type="image/x-icon">
-    <!--css-->
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
-    <!--responsive css-->
-    <link rel="stylesheet" type="text/css" href="assets/css/responsive.css" />
-    <!--fontawesome-->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
     <script src="https://kit.fontawesome.com/b982b959fc.js" crossorigin="anonymous"></script>
-    <!--bootstrap-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" 
-    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" />
-    <!--fontovi-->
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300&family=Roboto:ital,wght@0,100;1,100&family=Ubuntu:wght@300&display=swap" rel="stylesheet">
-    <title>SB1</title>
 </head>
+
 <body>
-    <!--navigacija-->
-    <div class="container-fluid" id="header">
-            <div class="row justify-content-center align-items-center">
-                <div class="col-12">
-                    <div>
-                        <div class="container-fluid" id="navigacija">
-                            <div class="container">
-                                <div class="row justify-content-center align-items-center">
-                                    <div class="col-12">
-                                        <nav class="navbar navbar-expand-lg">
-                                            <div class="container-fluid">
-                                                <h1><img src="assets/img/logo.png" /><a class="navbar-brand" href="index.html">SB1</a></h1>
-                                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
-                                                <span class="navbar-toggler-icon"></span>
-                                                </button>
-                                                <div class="collapse navbar-collapse" id="navbarNav">
-                                                </div>
-                                            </div>
-                                        </nav>
+
+<header id="header">
+    <div id="navigacija"></div>
+</header>
+
+<main>
+
+    <!-- BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Kontaktirajte nas</h1>
+            <p>Tu smo da vam pomognemo oko izbora uređaja ili narudžbine.</p>
+        </div>
+    </section>
+
+    <!-- KONTAKT FORMA -->
+    <section class="section-padding light-section contact-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+
+                    <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm contact-card">
+
+                        <div class="section-heading mb-4">
+                            <span>KONTAKT</span>
+                            <h2>Pošaljite nam poruku</h2>
+                            <p>Popunite formu ispod i javićemo vam se u najkraćem roku.</p>
+                        </div>
+
+                        <form id="kontakt" novalidate>
+                            <div class="row g-4">
+
+                                <div class="col-12 col-md-6">
+                                    <label for="textIme" class="form-label fw-semibold">Ime</label>
+                                    <input type="text" id="textIme" class="form-control" placeholder="Vaše ime">
+                                    <span class="span1 form-error">Ime mora početi velikim slovom.</span>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="textPrezime" class="form-label fw-semibold">Prezime</label>
+                                    <input type="text" id="textPrezime" class="form-control" placeholder="Vaše prezime">
+                                    <span class="span2 form-error">Prezime mora početi velikim slovom.</span>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="textEmail" class="form-label fw-semibold">Email adresa</label>
+                                    <input type="email" id="textEmail" class="form-control" placeholder="primer@email.com">
+                                    <span class="span3 form-error">Unesite ispravnu email adresu.</span>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="textTelefon" class="form-label fw-semibold">Broj telefona</label>
+                                    <input type="text" id="textTelefon" class="form-control" placeholder="Npr. 0641234567">
+                                    <span class="span4 form-error">Telefon mora sadržati 9 ili 10 brojeva.</span>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="ddlGradovi" class="form-label fw-semibold">Grad</label>
+                                    <div id="grad"></div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="ddlDrzava" class="form-label fw-semibold">Država</label>
+                                    <div id="drzava"></div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="textArea" class="form-label fw-semibold">Vaša poruka</label>
+                                    <textarea id="textArea" class="form-control" rows="5" placeholder="Napišite vašu poruku..."></textarea>
+                                    <span class="span7 form-error">Morate uneti najmanje 10 karaktera.</span>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="d-flex flex-wrap gap-3 contact-buttons">
+                                        <button type="submit" id="dugme1" class="btn-primary-custom">
+                                            <i class="fa-solid fa-paper-plane"></i>
+                                            Pošalji poruku
+                                        </button>
+
+                                        <button type="reset" id="dugme2" class="btn-outline-custom">
+                                            Poništi
+                                        </button>
                                     </div>
                                 </div>
+
+                                <div class="col-12 text-center">
+                                    <span class="span8"></span>
+                                </div>
+
                             </div>
-                        </div>
+                        </form>
+
                     </div>
+
                 </div>
             </div>
-    </div>
-    <!--main slika-->
-    <div class="container-fluid" id="main">
-    </div>
-     <!--kontakt forma-->
-    <div class="container">
-            <form id="kontakt">
-                <div class="container">
-                    <div class="col-12" id="naslov"><h2 class="text-center">Kontakt forma</h2></div>
-                    <div class="row text-center" id="imePrezime">
-                        <div class="col-12 col-md-6">
-                            <input type="text" id="textIme" placeholder="Ime" /><br/>
-                            <span class="span1">Ime mora poceti velikim slovom</span>
-                        </div>
-                        <div class="col-12 col-md-6" >
-                            <input type="text" id="textPrezime" placeholder="Prezime" /><br/>
-                            <span class="span2">Prezime mora poceti velikim slovom</span>
-                        </div>
-                    </div>
-                    <div class="col-12 text-center" id="mejl">
-                        <input type="text" id="textEmail" placeholder="Email" /><br/>
-                        <span class="span3">Email mora da sadrzi @</span>
-                    </div>
-                    <div class="col-12 text-center" id="telefon">
-                        <input type="text" id="textTelefon" placeholder="Telefon" /><br/>
-                        <span class="span4">Telefon mora sadrzati 10 brojeva</span>
-                    </div>
-                    <div class="row text-center" id="drzavaGrad">
-                        <div class="col-12 col-md-6" id="grad">
-                        </div>
-                        <div class="col-12 col-md-6" id="drzava"></div>
-                    </div>
-                    <div class="col-12 text-center" id="area">
-                        <textarea id="textArea" placeholder="Komentar"></textarea><br/>
-                        <span class="span7">Morate uneti najmanje 10 karaktera</span>
-                    </div>
-                    <div class="row text-center" id="dugmad">
-                        <div class="col-12 col-md-6">
-                            <input type="button" id="dugme1" value="Potvrdi" />
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <input type="button" id="dugme2" value="Ponisti" />
-                        </div>
-                        <span class="span8 mt-5">Uspesno ste se prijavili!</span>
-                    </div>
-                </div>
-            </form>
-    </div>
-     <!--footer-->
-     <div class="container-fluid" id="footer">
-        <div class="container">
-            <div class="row" id="social">
-            </div>
-            <div class="col-12 text-center"><p id="copy">Copyright &copy; 2024 Nemanja Nedeljković</p></div>
         </div>
-       </div>
-    <!--jQuery-->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script> 
-    <!--javascript-->
-    <script src="assets/js/main2.js" type="text/javascript"></script> 
+    </section>
+
+</main>
+
+<footer id="footer">
+    <div class="container">
+        <div class="row g-4" id="social"></div>
+
+        <div class="copyright">
+            <p id="copy">Copyright &copy; 2026 SB1. Sva prava zadržana.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main2.js"></script>
+
 </body>
 </html>
