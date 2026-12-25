@@ -1,218 +1,742 @@
-*{
-    margin:0px;
-    padding: 0px;
-}
-#navigacija a{
-    color:white;
-}
-#header{
-    width: 100%;
-    background-color: #213c82;
-}
-#main{
-    width:100%;
-    background-image: url("../img/carosel4.jpg");
-    height: 500px;
-    background-position: center;
-}
-#topPonuda .card{
-    width:16rem;
-}
-#proizvodi .card{
-    width:16rem;
-}
-h2{
-    text-decoration: underline;
-    padding-bottom: 50px;
-}
-#pozadina a{
-    color:black;
-    font-size: 20px;
-}
-.slika_opis img{
-    width:100%;
-    height:300px;
-}
-.blok-opis{
-    background-color: #213c82;
-    width: 100%;
-    height: 300px;
-}
-body{
-    background-color: red;
-}
-.row>*{
-    padding-left: 0% !important;
-    padding-right: 0px !important;
-}
-#kontakt .row>*{
-    padding-left: calc(var(--bs-gutter-x) * .5) !important;
-    padding-right:calc(var(--bs-gutter-x) * .5) !important;
-} 
-.blok-opis h3{
-    padding-top: 20px;
-    padding-bottom: 40px;
-    font-size: 28px;
-    color: white;
-    font-weight: bold;
-}
-.blok-opis p{
-    font-size: 18px;
-    color: white;
-    margin-bottom: 40px;
-}
-#container-proizvodi{
-    margin-top: 50px;
-}
-#ispis_logo .card{
-    width:10rem;
-}
-#sl-border img{
-    border: 1px solid #213c82;
-    border-right: 0px;
-}
-.centriranje-proizvod{
-    display: flex;
-    justify-content: center;
-}
-#footer{
-    background-color: #213c82;
-    width: 100%;
-    margin-top: 50px;
-}
-a{
-    text-decoration: none;
-}
-#footer h4{
-    color: white;
-    font-size: 24px;
-    padding-top: 15px;
-}
-#footer ul li{
-    font-size: 16px;
-    color:white;
-}
-#footer ul li a{
-    color: white;
-}
-#copy{
-    color: white;
-    margin-bottom: 0px;
-    padding-bottom: 10px;
-    padding-top: 5px;
-    border-top: 1px solid white;
-}
-ul li{
-    list-style-type: none;
-}
-#kontakt{
-    width:60%;
-    margin: 0px auto;
-    height: 550px;
-    margin-top: 50px;
-    border:2px dotted #213c82;
-}
-#imePrezime input,#drzavaGrad select{
-    width:80%;
-    margin-top: 10px;
-}
-#dugmad{
-    margin-top: 20px;
-}
-#dugmad input{
-    width:40%;
-    height: 40px;
-    border-radius: 5px;
-}
-#mejl input,#telefon input{
-    width:90%;
-    margin-top: 10px;
-}
-#area textarea{
-    width: 90%;
-    height: 80px;
-    margin-top: 10px;
-}
-#naslov h2{
-    font-size: 28px;
-    text-decoration: none;
-    color:#213c82;
-    padding-top:20px;
-}
-.span1,.span2,.span3,.span4,.span5,.span6,.span7,.span8{
-    display: none;
+/* =========================================
+1. OSNOVNA PODEŠAVANJA
+========================================= */
+
+:root {
+    --primary: #173b78;
+    --primary-dark: #102b59;
+    --secondary: #3978d6;
+    --accent: #eaf2ff;
+    --background: #f7f9fc;
+    --white: #ffffff;
+    --text: #202b3c;
+    --muted: #718096;
+    --border: #e5eaf1;
+
+    --shadow: 0 10px 35px rgba(25, 55, 100, 0.08);
+    --shadow-hover: 0 16px 40px rgba(25, 55, 100, 0.14);
+
+    --radius: 16px;
+    --transition: all 0.3s ease;
 }
 
-.prikazi{
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none !important;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
     display: block;
-     color: #213c82;
-     font-size: 16px;
 }
-.prikazi2{
-    display: block;
-     color: green;
-     font-size: 16px;
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
 }
-table {
-    margin-top: 50px;
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px; 
-    border: 1px solid #ddd;
-}
-thead th, tbody td {
-    padding: 8px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-#ispisProizvoda .card{
-    width:16rem;
-}
-.rem button {
-    padding: 5px 10px;
-    background-color: #213c82;
-    color: white;
-    border: none;
-    border-radius: 3px;
+
+button {
     cursor: pointer;
 }
-thead {
-    background-color: #213c82;
-    color:white;
-}
-.rem1:nth-child(even) {
-    background-color: #f2f2f2;
+
+.section-padding {
+    padding: 85px 0;
 }
 
-.rem1:nth-child(odd) {
-    background-color: #fff;
+.light-section {
+    background: var(--background);
 }
-#blok-slika img{
-    opacity: 0.7;
+
+/* =========================================
+2. NAVIGACIJA
+========================================= */
+
+#header {
+    background: var(--primary-dark);
+    position: relative;
+    z-index: 1000;
+    width: 100%;
 }
-#blok-slika img:hover{
-    opacity: 1;
+
+#navigacija .navbar {
+    padding: 16px 0;
 }
-#opis p{
+
+#navigacija .navbar-brand {
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#navigacija .navbar-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+#navigacija .nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 16px !important;
+    transition: var(--transition);
+}
+
+#navigacija .nav-link:hover,
+#navigacija .nav-link.active {
+    color: #8dbaff;
+}
+
+#navigacija .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    bottom: 5px;
+    width: 0;
+    height: 2px;
+    background: #8dbaff;
+    transition: var(--transition);
+}
+
+#navigacija .nav-link:hover::after,
+#navigacija .nav-link.active::after {
+    width: calc(100% - 32px);
+}
+
+#navigacija .navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 8px 11px;
+}
+
+#navigacija .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(141, 186, 255, 0.25);
+}
+
+#navigacija .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.cart-link {
+    position: relative;
+}
+
+.cart-badge {
+    font-size: 10px;
+    background: #4389f5;
+    color: white;
+    border-radius: 50%;
+    padding: 4px 7px;
+    font-weight: 700;
+}
+
+/* =========================================
+3. HERO SEKCIJA
+========================================= */
+
+.hero-section {
+    background: linear-gradient(135deg, #edf4ff 0%, #ffffff 70%);
+    overflow: hidden;
+    position: relative;
+}
+
+.min-vh-75 {
+    min-height: 620px;
+}
+
+.hero-content {
+    padding: 60px 20px 60px 0;
+}
+
+.hero-label,
+.section-label,
+.promo-label {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-label {
+    background: #dceaff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    letter-spacing: 0;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--primary-dark);
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: var(--secondary);
+    display: block;
+}
+
+.hero-content p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 510px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--primary);
+    color: white !important;
+    padding: 14px 24px;
+    border-radius: 9px;
+    font-weight: 600;
+    border: 2px solid var(--primary);
+    transition: var(--transition);
+}
+
+.btn-primary-custom:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.btn-outline-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border: 2px solid var(--primary);
+    border-radius: 9px;
+    color: var(--primary);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.hero-features {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-features div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.hero-features i {
+    font-size: 19px;
+    color: var(--secondary);
+}
+
+.hero-image {
+    padding: 30px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.hero-image img:hover {
+    transform: scale(1.02);
+}
+
+/* =========================================
+4. NASLOVI SEKCIJA
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 35px);
+    color: var(--primary-dark);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+5. KATEGORIJE
+========================================= */
+
+.category-card {
+    display: block;
+    position: relative;
+    padding: 35px 30px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    color: var(--text);
+    height: 100%;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--secondary);
+    box-shadow: var(--shadow-hover);
+}
+
+.category-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--accent);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.category-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.category-arrow {
+    position: absolute;
+    right: 30px;
+    bottom: 35px;
+    color: var(--secondary);
+}
+
+/* =========================================
+6. PRODAVNICA I KARTICE
+========================================= */
+
+.page-banner {
+    background: linear-gradient(120deg, #173b78, #3978d6);
+    color: white;
+    padding: 65px 15px;
     text-align: center;
 }
-#blok-slika img{
-    margin-top: 20px;
-    width: 85%;
-    border-radius:20px;
+
+.page-banner h1 {
+    font-size: clamp(30px, 4vw, 38px);
+    font-weight: 800;
+    margin-bottom: 10px;
 }
-#opis a{
-        border-radius: 15px;
+
+.page-banner p {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
 }
-#opis a:hover{
-    background-color:white;
-    color:#034efc;
-}
-#opis h2{
-    text-decoration: underline;
-    font-size:26px;
-    padding-bottom: 5px;
-}
-#bodi{
+
+.shop-sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
     height: 100%;
+    box-shadow: var(--shadow);
+}
+
+.shop-sidebar h3 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.filter-group {
+    margin-bottom: 30px;
+}
+
+.filter-group label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.shop-control {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    transition: var(--transition);
+}
+
+.shop-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(57, 120, 214, 0.12);
+}
+
+.shop-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 50px 15px;
+    color: var(--muted);
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-image {
+    position: relative;
+    background: var(--background);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 220px;
+}
+
+.product-image img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--secondary);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.product-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-content h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.product-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.product-price {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.old-price {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.brand-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 95px;
+    box-shadow: var(--shadow);
+}
+
+.brand-card img {
+    max-height: 55px;
+    object-fit: contain;
+}
+
+/* =========================================
+7. PROMO, O NAMA, FOOTER I KORPA
+========================================= */
+
+.promo-section {
+    background: linear-gradient(120deg, var(--primary-dark), var(--secondary));
+    color: var(--white);
+    border-radius: 24px;
+    padding: 48px 36px;
+    box-shadow: var(--shadow);
+}
+
+.promo-section .promo-label {
+    color: #cfe2ff;
+}
+
+.promo-section h2 {
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.promo-image img {
+    border-radius: 18px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.about-image img {
+    border-radius: 20px;
+    width: 100%;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+}
+
+#footer {
+    background: var(--primary-dark);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 60px 0 25px;
+}
+
+#footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+}
+
+.social-icon:hover {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.cart-notification {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-hover);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-table-wrapper {
+    overflow-x: auto;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.cart-product-image {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn,
+.remove-product {
+    border: 1px solid var(--border);
+    background: var(--background);
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+.span1, .span2, .span3, .span4, .span5, .span6, .span7, .span8 {
+    display: none;
+    font-size: 13px;
+    margin-top: 4px;
+    color: #dc3545;
+}
+
+.prikazi {
+    display: block;
+}
+
+.prikazi2 {
+    display: block;
+    color: #198754;
+}
+
+/* =========================================
+8. DUGME DODAJ U KORPU
+========================================= */
+
+.add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 220px;
+    min-height: 44px;
+    padding: 10px 14px;
+    margin: 10px auto 0;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-to-cart:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+.add-to-cart:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: 3px;
+}
+
+.add-to-cart i {
+    font-size: 14px;
 }
