@@ -1,0 +1,140 @@
+/* =================================
+   RESPONSIVE DIZAJN
+================================= */
+
+@media (max-width: 991px) {
+
+    .hero-content {
+        padding: 40px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .promo-section {
+        padding: 35px;
+    }
+
+    .shop-sidebar {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .hero-content {
+        text-align: center;
+        padding: 40px 15px 20px;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-features {
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        padding: 20px 10px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .product-image {
+        height: 210px;
+    }
+
+    .promo-section {
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .promo-section h2 {
+        font-size: 27px;
+    }
+
+    .about-content {
+        margin-top: 25px;
+    }
+
+    .about-content h2 {
+        font-size: 29px;
+    }
+
+    .contact-card {
+        padding: 25px 18px;
+    }
+
+    .contact-card h2 {
+        font-size: 25px;
+    }
+
+    .cart-table {
+        min-width: 650px;
+    }
+
+    .cart-container {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+    }
+
+    .section-padding {
+        padding: 45px 0;
+    }
+
+    .product-content {
+        padding: 16px;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .add-to-cart {
+        max-width: 100%;
+    }
+
+    .contact-card {
+        padding: 20px 15px;
+    }
+
+    .page-banner {
+        padding: 45px 15px;
+    }
+
+    .page-banner h1 {
+        font-size: 30px;
+    }
+}
